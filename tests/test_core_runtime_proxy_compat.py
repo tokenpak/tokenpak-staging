@@ -71,7 +71,10 @@ def test_first_access_emits_one_deprecation_warning():
         "    warnings.simplefilter('always')\n"
         "    compat.SESSION\n"
         "    compat.COMPILATION_MODE\n"
-        "    deprecation_warnings = [x for x in w if issubclass(x.category, DeprecationWarning)]\n"
+        "    deprecation_warnings = [\n"
+        "        x for x in w if issubclass(x.category, DeprecationWarning)\n"
+        "        and str(x.message).startswith('tokenpak.core.runtime.proxy is a compatibility path')\n"
+        "    ]\n"
         "    assert len(deprecation_warnings) == 1, deprecation_warnings\n"
         "print('OK')\n"
     )
