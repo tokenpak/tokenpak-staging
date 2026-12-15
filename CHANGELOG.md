@@ -6,6 +6,15 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Sync the staging model catalog and workload pricing tests with the public
+  1.34.0 release. Read the shared catalog directly on systems where Git
+  checks out the legacy link as plain text. Include both copies in builds.
+- Bring the Windows reservation store fixes over from the public release.
+- Restore the proxy's legacy attributes after tests that assign through
+  the compatibility module.
+
 ## [1.31.0] — 2026-10-09
 
 ### Added

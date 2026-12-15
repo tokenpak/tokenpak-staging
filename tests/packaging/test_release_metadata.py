@@ -199,3 +199,23 @@ def test_built_sdist_contains_and_source_imports_metadata(built_distributions, t
 
     source_root = next(path for path in tmp_path.iterdir() if path.is_dir())
     assert _isolated_import(source_root, tmp_path) == f"{tokenpak.__version__}|1.0"
+
+
+def test_built_pricing_files_agree(built_distributions):
+    """The telemetry resource must stay readable even when Git flattens links."""
+    wheel, sdist = built_distributions
+    seed = "tokenpak/models/data/seed_catalog.json"
+    alias = "tokenpak/telemetry/data/pricing_catalog.json"
+    source = (ROOT / seed).read_bytes()
+    assert json.loads(source)["models"]
+
+    with zipfile.ZipFile(wheel) as archive:
+        assert archive.read(seed) == archive.read(alias) == source
+
+    with tarfile.open(sdist, "r:gz") as archive:
+        for path in (seed, alias):
+            (member,) = [m for m in archive.getmembers() if m.name.endswith("/" + path)]
+            data = archive.extractfile(member)
+            assert data is not None
+            with data:
+                assert data.read() == source

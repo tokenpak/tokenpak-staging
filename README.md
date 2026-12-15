@@ -3,7 +3,11 @@
 [![PyPI version](https://img.shields.io/pypi/v/tokenpak.svg)](https://pypi.org/project/tokenpak/)
 [![Python 3.10+](https://img.shields.io/pypi/pyversions/tokenpak.svg)](https://pypi.org/project/tokenpak/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)](LICENSE)
-<!-- CI badge: pending repo transfer to tokenpak/tokenpak — add after transfer is confirmed -->
+
+> **Staging repository.** For the current SDK, installation instructions and
+> issue tracker, visit [tokenpak/tokenpak](https://github.com/tokenpak/tokenpak).
+> [PyPI](https://pypi.org/project/tokenpak/) lists the published package.
+> Builds and rehearsal results here apply only to this repository.
 
 > **The open logistics layer for AI context.**
 
